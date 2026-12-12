@@ -48,12 +48,22 @@ export const OTROS = [
   },
 ];
 
-export const PASOS = [
-  { titulo: "Entiendo tu negocio", texto: "Antes de programar, veo cómo trabajas hoy y qué te quita tiempo o dinero." },
-  { titulo: "Diseño las pantallas", texto: "Pantallas claras, pensadas para quien las usa todo el día, aunque no sepa de computadoras." },
-  { titulo: "Programo y pruebo", texto: "Cada regla importante lleva pruebas automáticas, para que el dinero y el stock siempre cuadren." },
-  { titulo: "Te muestro avances", texto: "Ves el sistema funcionando cada pocos días y lo ajustamos sobre la marcha." },
-  { titulo: "Instalo y acompaño", texto: "Lo dejo funcionando en tu servidor o en la nube, y te acompaño en los primeros días." },
+// Cómo trabajo: el sistema avanza por módulos, y cada módulo pasa por el mismo ciclo.
+export const CICLO = [
+  { titulo: "Conversamos", texto: "Te pregunto cómo trabajas y tú me preguntas lo que quieras." },
+  { titulo: "Programo", texto: "Solo ese módulo, con las reglas de tu negocio." },
+  { titulo: "Pruebo", texto: "Pruebas automáticas para que el dinero y el stock cuadren." },
+  { titulo: "Te muestro", texto: "Lo usas funcionando, no en diapositivas." },
+  { titulo: "Ajustamos", texto: "Corregimos lo que haga falta y recién pasamos al siguiente." },
+];
+
+export const MODULOS = [
+  { nombre: "Seguridad", texto: "Usuarios, roles y permisos: cada quien ve solo lo que le toca." },
+  { nombre: "Inventario", texto: "Productos, presentaciones, precios y stock mínimo." },
+  { nombre: "Kardex", texto: "Cada entrada y salida registrada, con costo promedio." },
+  { nombre: "Ventas y caja", texto: "Venta rápida, cobro con vuelto y caja por turnos." },
+  { nombre: "Facturación", texto: "Boletas y facturas electrónicas enviadas a SUNAT." },
+  { nombre: "Reportes", texto: "Lo vendido, lo ganado y dónde está cada sol." },
 ];
 
 export const DATOS = [

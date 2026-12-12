@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Mail, Github, Play, ShieldCheck, Receipt, Sparkles, Menu, X } from "lucide-react";
-import { CONTACTO, DESTACADO, OTROS, PASOS, DATOS, TECNOLOGIAS } from "./datos.js";
+import { CONTACTO, DESTACADO, OTROS, CICLO, MODULOS, DATOS, TECNOLOGIAS } from "./datos.js";
 
 // Aparece suave cuando entra en pantalla. Sin JavaScript o con movimiento reducido, todo se ve igual.
 function useAparecer() {
@@ -184,22 +184,96 @@ function Destacado() {
   );
 }
 
+function Ciclo() {
+  const [activo, setActivo] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setActivo((a) => (a + 1) % CICLO.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  const R = 132;
+  const pos = (i) => {
+    const ang = (i / CICLO.length) * Math.PI * 2 - Math.PI / 2;
+    return [180 + R * Math.cos(ang), 180 + R * Math.sin(ang)];
+  };
+  const paso = CICLO[activo];
+  return (
+    <div className="ciclo aparece">
+      <p className="ciclo-titulo">Cada módulo pasa por este ciclo</p>
+      <svg viewBox="0 0 360 360" className="ciclo-svg" aria-hidden="true">
+        <circle cx="180" cy="180" r={R} className="ciclo-riel" />
+        <circle cx="180" cy="180" r={R} className="ciclo-avance" style={{ strokeDashoffset: 830 - (830 * (activo + 1)) / CICLO.length }} />
+        {CICLO.map((c, i) => {
+          const [x, y] = pos(i);
+          return (
+            <g key={c.titulo} className={"nodo" + (i === activo ? " on" : i < activo ? " hecho" : "")} onClick={() => setActivo(i)}>
+              <circle cx={x} cy={y} r="22" />
+              <text x={x} y={y + 6} textAnchor="middle">{i + 1}</text>
+            </g>
+          );
+        })}
+        <text x="180" y="172" textAnchor="middle" className="ciclo-centro-a">módulo</text>
+        <text x="180" y="204" textAnchor="middle" className="ciclo-centro-b">probado</text>
+      </svg>
+      <div className="ciclo-texto" key={activo}>
+        <h3>{paso.titulo}</h3>
+        <p>{paso.texto}</p>
+      </div>
+      <div className="ciclo-botones" role="tablist" aria-label="Pasos del ciclo">
+        {CICLO.map((c, i) => (
+          <button key={c.titulo} role="tab" aria-selected={i === activo} className={i === activo ? "on" : ""} onClick={() => setActivo(i)}>
+            {c.titulo}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ComoTrabajo() {
+  const lista = useRef(null);
+  const [avance, setAvance] = useState(0);
+  // La línea de módulos se va llenando mientras bajas.
+  useEffect(() => {
+    const calc = () => {
+      const el = lista.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const medio = innerHeight * 0.6;
+      setAvance(Math.max(0, Math.min(1, (medio - r.top) / r.height)));
+    };
+    calc();
+    addEventListener("scroll", calc, { passive: true });
+    addEventListener("resize", calc);
+    return () => { removeEventListener("scroll", calc); removeEventListener("resize", calc); };
+  }, []);
+  const hechos = Math.round(avance * MODULOS.length);
   return (
     <section className="seccion claro" id="como-trabajo">
       <div className="titulo-seccion aparece">
         <p className="antetitulo">Cómo trabajo</p>
-        <h2>De la idea al sistema funcionando, <em>sin sorpresas.</em></h2>
+        <h2>Por módulos, uno a la vez. <em>Cada uno probado antes del siguiente.</em></h2>
+        <p className="bajada">No te entrego todo al final. El sistema crece por partes: primero la seguridad, luego el inventario, el kardex y así. Cada parte la conversamos, la programo, la pruebo y la ves funcionando antes de seguir.</p>
       </div>
-      <ol className="pasos">
-        {PASOS.map((p, i) => (
-          <li key={p.titulo} className="aparece" style={{ transitionDelay: `${i * 90}ms` }}>
-            <span className="numero">{i + 1}</span>
-            <h3>{p.titulo}</h3>
-            <p>{p.texto}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="trabajo">
+        <Ciclo />
+        <ol className="modulos" ref={lista} style={{ "--avance": avance }}>
+          {MODULOS.map((m, i) => (
+            <li key={m.nombre} className={i < hechos ? "listo" : ""}>
+              <span className="numero">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{m.nombre}</h3>
+                <p>{m.texto}</p>
+                <div className="sellos">
+                  {["Programado", "Probado", "Entregado"].map((t) => (
+                    <span key={t}><Check size={13} /> {t}</span>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
