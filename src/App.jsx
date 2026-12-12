@@ -11,6 +11,12 @@ const INSIGNIAS = {
   JavaScript: "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000",
   PWA: "https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white",
 };
+const ICONOS = [
+  ["cs", "C#"], ["dotnet", ".NET"], ["postgres", "PostgreSQL"], ["react", "React"], ["js", "JavaScript"],
+  ["html", "HTML"], ["css", "CSS"], ["vite", "Vite"], ["docker", "Docker"], ["linux", "Linux"],
+  ["git", "Git"], ["github", "GitHub"], ["kotlin", "Kotlin"], ["androidstudio", "Android"], ["vscode", "VS Code"],
+];
+
 function Insignias({ lista }) {
   return (
     <p className="insignias">
@@ -185,11 +191,14 @@ function Herramientas() {
     <section className="banda clara">
       <div className="contenido herramientas">
         <p className="rotulo">Con qué trabajo</p>
-        <div className="iconos">
-          <img src="https://skillicons.dev/icons?i=cs,dotnet,postgres,react,js,html,css,vite&perline=8" alt="C#, .NET, PostgreSQL, React, JavaScript, HTML, CSS, Vite" />
-          <img src="https://skillicons.dev/icons?i=docker,linux,git,github,kotlin,androidstudio,vscode&perline=7" alt="Docker, Linux, Git, GitHub, Kotlin, Android Studio, VS Code" />
-          <p className="lista">{TECNOLOGIAS.join(" · ")}</p>
-        </div>
+        <ul className="iconos">
+          {ICONOS.map(([id, nombre]) => (
+            <li key={id} className="icono" tabIndex={0}>
+              <img src={`https://skillicons.dev/icons?i=${id}`} alt="" width="56" height="56" loading="lazy" />
+              <span>{nombre}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
