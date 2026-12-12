@@ -39,7 +39,7 @@ export const OTROS = [
     repo: "https://github.com/CristianValdez1/gestion-ti-demo",
   },
   {
-    nombre: "Préstamos en familia",
+    nombre: "Préstamos y aportes",
     texto: "App que se instala en el celular para pedir apoyo, registrar quién aportó y confirmar cada devolución.",
     img: "/img/10-prestamos.png",
     tecnologias: ["JavaScript", "PWA"],
