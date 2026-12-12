@@ -248,6 +248,7 @@ function Herramientas() {
     <section className="banda clara">
       <div className="contenido herramientas">
         <p className="rotulo">Con qué trabajo</p>
+        <h2>Herramientas que domino y uso en proyectos reales.</h2>
         <ul className="iconos">
           {ICONOS.map(([id, nombre]) => (
             <li key={id} className="icono" tabIndex={0} onPointerMove={inclinar} onPointerLeave={soltar}>

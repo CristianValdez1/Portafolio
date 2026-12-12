@@ -139,8 +139,8 @@ p { margin: 0; }
 .modulos li.listo .estado { color: #fff; }
 
 /* Herramientas */
-.herramientas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px; align-items: baseline; }
-.iconos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; perspective: 700px; max-width: 720px; }
+.herramientas h2 { max-width: 20ch; margin-bottom: clamp(28px, 4vw, 44px); }
+.iconos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; perspective: 700px; }
 .icono {
   --rx: 0deg; --ry: 0deg; --brillo-x: 50%; --brillo-y: 0%;
   position: relative; display: grid; justify-items: center; gap: 10px; padding: 18px 8px 14px; border-radius: 14px;
@@ -192,13 +192,13 @@ p { margin: 0; }
 
 /* Pantallas medianas y celular */
 @media (max-width: 980px) {
+  .iconos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .portada { grid-template-columns: minmax(0, 1fr); }
   .vitrina { grid-template-columns: minmax(0, 1fr); }
   .trabajo { grid-template-columns: minmax(0, 1fr); }
   .ciclo { position: relative; top: 0; }
   .modulos li { grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; }
   .modulos p, .modulos .estado { grid-column: 2; text-align: left; }
-  .herramientas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
   .iconos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
