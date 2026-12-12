@@ -198,7 +198,9 @@ p { margin: 0; }
   .trabajo { grid-template-columns: minmax(0, 1fr); }
   .ciclo { position: relative; top: 0; }
   .modulos li { grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; }
-  .modulos p, .modulos .estado { grid-column: 2; text-align: left; }
+  .modulos h3 { grid-column: 2; grid-row: 1; font-size: 21px; }
+  .modulos p { grid-column: 2; grid-row: 2; }
+  .modulos .estado { grid-column: 2; grid-row: 3; text-align: left; }
 }
 @media (max-width: 680px) {
   .iconos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
