@@ -1,7 +1,6 @@
 // Todo el contenido de la página vive aquí: cambiar un texto no toca el diseño.
 
 export const CONTACTO = {
-  correo: "cristianeloyvaldez@gmail.com",
   github: "https://github.com/CristianValdez1",
   workana: "https://www.workana.com/",
 };

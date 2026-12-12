@@ -310,7 +310,7 @@ function VentanaContacto({ abierta, cerrar }) {
           <textarea id="c-mensaje" name="mensaje" required placeholder="Cuéntame de tu negocio y qué te gustaría que haga el sistema." />
         </label>
         {estado === "enviado" && <p className="aviso ok" role="status">Mensaje enviado. Te respondo pronto a tu correo.</p>}
-        {estado === "error" && <p className="aviso error" role="alert">No se pudo enviar. Escríbeme directo a {CONTACTO.correo}.</p>}
+        {estado === "error" && <p className="aviso error" role="alert">No se pudo enviar. Inténtalo de nuevo en un momento.</p>}
         <button className="boton oscuro" type="submit" disabled={estado === "enviando"}>
           {estado === "enviando" ? "Enviando…" : "Enviar mensaje"} <ArrowRight size={18} />
         </button>
@@ -329,7 +329,6 @@ function Contacto() {
         <p className="bajada">Cuéntame cómo trabajas hoy. Te respondo con cómo lo resolvería, cuánto tiempo toma y qué hace falta.</p>
         <div className="acciones-contacto">
           <button className="boton" onClick={() => setAbierta(true)}>Contáctame <ArrowRight size={18} /></button>
-          <a className="enlace" href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a>
           <a className="enlace" href={CONTACTO.github} target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
