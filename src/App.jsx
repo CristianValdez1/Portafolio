@@ -2,6 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { CONTACTO, DESTACADO, OTROS, CICLO, MODULOS, DATOS, TECNOLOGIAS } from "./datos.js";
 
+// Etiquetas de colores por tecnología (las mismas del perfil de GitHub).
+const INSIGNIAS = {
+  ".NET": "https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white",
+  React: "https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB",
+  PostgreSQL: "https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white",
+  Docker: "https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white",
+  JavaScript: "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000",
+  PWA: "https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white",
+};
+function Insignias({ lista }) {
+  return (
+    <p className="insignias">
+      {lista.map((t) => (INSIGNIAS[t] ? <img key={t} src={INSIGNIAS[t]} alt={t} height="22" /> : <span key={t}>{t}</span>))}
+    </p>
+  );
+}
+
 function Encabezado() {
   return (
     <header className="encabezado">
@@ -79,7 +96,7 @@ function Destacado() {
             <ul className="puntos">
               {DESTACADO.puntos.map((t) => <li key={t}>{t}</li>)}
             </ul>
-            <p className="tecnicas">{DESTACADO.tecnologias.join(" · ")}</p>
+            <Insignias lista={DESTACADO.tecnologias} />
             <div className="acciones">
               <a className="boton oscuro" href={DESTACADO.demo} target="_blank" rel="noreferrer">Probar la demo <ArrowUpRight size={18} /></a>
               <a className="enlace" href={DESTACADO.repo} target="_blank" rel="noreferrer">Ver en GitHub <ArrowRight size={18} /></a>
@@ -102,7 +119,7 @@ function Otros() {
               <figure><img src={o.img} alt={o.nombre} loading="lazy" /></figure>
               <h3>{o.nombre} <ArrowUpRight size={22} /></h3>
               <p>{o.texto}</p>
-              <p className="tecnicas">{o.tecnologias.join(" · ")}</p>
+              <Insignias lista={o.tecnologias} />
             </a>
           ))}
         </div>
@@ -168,7 +185,11 @@ function Herramientas() {
     <section className="banda clara">
       <div className="contenido herramientas">
         <p className="rotulo">Con qué trabajo</p>
-        <p className="lista">{TECNOLOGIAS.join(", ")}.</p>
+        <div className="iconos">
+          <img src="https://skillicons.dev/icons?i=cs,dotnet,postgres,react,js,html,css,vite&perline=8" alt="C#, .NET, PostgreSQL, React, JavaScript, HTML, CSS, Vite" />
+          <img src="https://skillicons.dev/icons?i=docker,linux,git,github,kotlin,androidstudio,vscode&perline=7" alt="Docker, Linux, Git, GitHub, Kotlin, Android Studio, VS Code" />
+          <p className="lista">{TECNOLOGIAS.join(" · ")}</p>
+        </div>
       </div>
     </section>
   );
