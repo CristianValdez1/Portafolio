@@ -113,14 +113,11 @@ function Portada() {
 }
 
 function Cinta() {
-  const lista = [...TECNOLOGIAS, ...TECNOLOGIAS];
   return (
     <div className="cinta" aria-label="Tecnologías">
-      <div className="cinta-pista">
-        {lista.map((t, i) => (
-          <span key={i} aria-hidden={i >= TECNOLOGIAS.length}>{t}<i>✦</i></span>
-        ))}
-      </div>
+      <ul className="cinta-lista">
+        {TECNOLOGIAS.map((t) => <li key={t}>{t}</li>)}
+      </ul>
     </div>
   );
 }
