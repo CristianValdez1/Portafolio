@@ -59,10 +59,10 @@ function Portada() {
   return (
     <section className="portada" id="inicio">
       <div className="portada-texto">
-        <p className="rotulo">Desarrollador Full Stack · .NET y React · Perú</p>
-        <h1>Hago sistemas de venta, caja e inventario que un negocio usa todos los días.</h1>
+        <p className="rotulo">Desarrollador web Full Stack · Perú</p>
+        <h1>Construyo sistemas web a la medida de tu negocio.</h1>
         <p className="bajada">
-          Mi sistema principal funciona en una tienda agropecuaria con dinero real: cobra, emite boletas y facturas electrónicas y lleva el stock al día.
+          Trabajo con .NET, React y PostgreSQL y me adapto a lo que necesitas: sistemas de venta, inventarios, paneles de control, facturación electrónica o apps web. Mi sistema principal funciona todos los días en una tienda real, con dinero de verdad.
         </p>
         <div className="acciones">
           <a className="boton" href={DESTACADO.demo} target="_blank" rel="noreferrer">Probar la demo <ArrowUpRight size={18} /></a>
