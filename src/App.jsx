@@ -17,6 +17,23 @@ const ICONOS = [
   ["git", "Git"], ["github", "GitHub"], ["kotlin", "Kotlin"], ["androidstudio", "Android"], ["vscode", "VS Code"],
 ];
 
+// El botón se inclina hacia donde está el mouse: esquina derecha, se va a la derecha; arriba, hacia arriba.
+function inclinar(e) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  el.style.setProperty("--ry", `${(x * 30).toFixed(1)}deg`);
+  el.style.setProperty("--rx", `${(-y * 30).toFixed(1)}deg`);
+  el.style.setProperty("--brillo-x", `${((x + 0.5) * 100).toFixed(0)}%`);
+  el.style.setProperty("--brillo-y", `${((y + 0.5) * 100).toFixed(0)}%`);
+}
+function soltar(e) {
+  const el = e.currentTarget;
+  el.style.setProperty("--rx", "0deg");
+  el.style.setProperty("--ry", "0deg");
+}
+
 function Insignias({ lista }) {
   return (
     <p className="insignias">
@@ -134,6 +151,52 @@ function Otros() {
   );
 }
 
+function Ciclo() {
+  const [activo, setActivo] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setActivo((a) => (a + 1) % CICLO.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  const R = 132;
+  const pos = (i) => {
+    const ang = (i / CICLO.length) * Math.PI * 2 - Math.PI / 2;
+    return [180 + R * Math.cos(ang), 180 + R * Math.sin(ang)];
+  };
+  const paso = CICLO[activo];
+  return (
+    <div className="ciclo">
+      <p className="ciclo-titulo">Cada módulo pasa por este ciclo</p>
+      <svg viewBox="0 0 360 360" className="ciclo-svg" aria-hidden="true">
+        <circle cx="180" cy="180" r={R} className="ciclo-riel" />
+        <circle cx="180" cy="180" r={R} className="ciclo-avance" style={{ strokeDashoffset: 830 - (830 * (activo + 1)) / CICLO.length }} />
+        {CICLO.map((c, i) => {
+          const [x, y] = pos(i);
+          return (
+            <g key={c.titulo} className={"nodo" + (i === activo ? " on" : i < activo ? " hecho" : "")} onClick={() => setActivo(i)}>
+              <circle cx={x} cy={y} r="22" />
+              <text x={x} y={y + 6} textAnchor="middle">{i + 1}</text>
+            </g>
+          );
+        })}
+        <text x="180" y="174" textAnchor="middle" className="ciclo-centro-a">módulo</text>
+        <text x="180" y="204" textAnchor="middle" className="ciclo-centro-b">probado</text>
+      </svg>
+      <div className="ciclo-texto" key={activo}>
+        <h3>{paso.titulo}</h3>
+        <p>{paso.texto}</p>
+      </div>
+      <div className="ciclo-botones" role="tablist" aria-label="Pasos del ciclo">
+        {CICLO.map((c, i) => (
+          <button key={c.titulo} role="tab" aria-selected={i === activo} className={i === activo ? "on" : ""} onClick={() => setActivo(i)}>
+            {c.titulo}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ComoTrabajo() {
   const lista = useRef(null);
   const [avance, setAvance] = useState(0);
@@ -161,16 +224,9 @@ function ComoTrabajo() {
           <p className="bajada">No entrego todo al final. El sistema crece por partes, y cada parte pasa por el mismo ciclo antes de seguir con la siguiente.</p>
         </div>
 
-        <ol className="ciclo">
-          {CICLO.map((c, i) => (
-            <li key={c.titulo}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <h3>{c.titulo}</h3>
-              <p>{c.texto}</p>
-            </li>
-          ))}
-        </ol>
 
+        <div className="trabajo">
+        <Ciclo />
         <ol className="modulos" ref={lista}>
           {MODULOS.map((m, i) => (
             <li key={m.nombre} className={i < hechos ? "listo" : ""}>
@@ -181,6 +237,7 @@ function ComoTrabajo() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );
@@ -193,7 +250,7 @@ function Herramientas() {
         <p className="rotulo">Con qué trabajo</p>
         <ul className="iconos">
           {ICONOS.map(([id, nombre]) => (
-            <li key={id} className="icono" tabIndex={0}>
+            <li key={id} className="icono" tabIndex={0} onPointerMove={inclinar} onPointerLeave={soltar}>
               <img src={`https://skillicons.dev/icons?i=${id}`} alt="" width="56" height="56" loading="lazy" />
               <span>{nombre}</span>
             </li>
