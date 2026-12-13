@@ -32,8 +32,8 @@ export const DESTACADO = {
 
 export const OTROS = [
   {
-    nombre: "Gestión de equipos TI",
-    texto: "Inventario tecnológico de una institución: equipos, asignación al personal, mantenimientos y tickets de soporte.",
+    nombre: "ParqueTI · Gestión de equipos TI",
+    texto: "Parque informático de una institución: cada equipo con su historial completo, asignaciones, mantenimientos con cambio de piezas y tickets de soporte.",
     img: "/img/09-gestion-ti.png",
     tecnologias: [".NET", "React", "PostgreSQL"],
     repo: "https://github.com/CristianValdez1/gestion-ti-demo",
