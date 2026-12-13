@@ -36,6 +36,7 @@ export const OTROS = [
     texto: "Parque informático de una institución: cada equipo con su historial completo, asignaciones, mantenimientos con cambio de piezas y tickets de soporte.",
     img: "/img/09-gestion-ti.png",
     tecnologias: [".NET", "React", "PostgreSQL"],
+    demo: "https://gestiontidemo.netlify.app/",
     repo: "https://github.com/CristianValdez1/gestion-ti-demo",
   },
   {
@@ -43,6 +44,7 @@ export const OTROS = [
     texto: "App que se instala en el celular para pedir apoyo, registrar quién aportó y confirmar cada devolución.",
     img: "/img/10-prestamos.png",
     tecnologias: ["JavaScript", "PWA"],
+    demo: "https://prestamo-demo.netlify.app/",
     repo: "https://github.com/CristianValdez1/prestamos-demo",
   },
 ];

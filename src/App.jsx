@@ -138,12 +138,18 @@ function Otros() {
         <p className="rotulo">Otros proyectos</p>
         <div className="otros">
           {OTROS.map((o) => (
-            <a key={o.nombre} className="otro" href={o.repo} target="_blank" rel="noreferrer">
-              <figure><img src={o.img} alt={o.nombre} loading="lazy" /></figure>
-              <h3>{o.nombre} <ArrowUpRight size={22} /></h3>
-              <p>{o.texto}</p>
+            <article key={o.nombre} className="otro">
+              <a className="otro-demo" href={o.demo} target="_blank" rel="noreferrer">
+                <figure><img src={o.img} alt={o.nombre} loading="lazy" /></figure>
+                <h3>{o.nombre} <ArrowUpRight size={22} /></h3>
+                <p>{o.texto}</p>
+              </a>
               <Insignias lista={o.tecnologias} />
-            </a>
+              <div className="otro-acciones">
+                <a className="enlace" href={o.demo} target="_blank" rel="noreferrer">Probar la demo <ArrowUpRight size={16} /></a>
+                <a className="enlace" href={o.repo} target="_blank" rel="noreferrer">Ver código <ArrowRight size={16} /></a>
+              </div>
+            </article>
           ))}
         </div>
       </div>

@@ -104,6 +104,9 @@ p { margin: 0; }
 .otro:hover h3 svg { transform: translate(2px, -2px); }
 .otro p { color: var(--suave); margin-top: 8px; }
 .otro .tecnicas { margin-top: 12px; color: var(--suave); opacity: .8; }
+.otro-demo { display: block; }
+.otro-acciones { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 18px; }
+.otro-acciones .enlace { color: #fff; }
 
 /* Cómo trabajo */
 .trabajo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
