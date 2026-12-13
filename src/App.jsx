@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { CONTACTO, DESTACADO, OTROS, CICLO, MODULOS, DATOS, TECNOLOGIAS } from "./datos.js";
+import { CONTACTO, DESTACADO, OTROS, CODIGO, CICLO, MODULOS, DATOS, TECNOLOGIAS } from "./datos.js";
 
 // Etiquetas de colores por tecnología (las mismas del perfil de GitHub).
 const INSIGNIAS = {
@@ -10,6 +10,8 @@ const INSIGNIAS = {
   Docker: "https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white",
   JavaScript: "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000",
   PWA: "https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white",
+  "C#": "https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white",
+  xUnit: "https://img.shields.io/badge/xUnit-512BD4?style=flat-square",
 };
 const ICONOS = [
   ["cs", "C#"], ["dotnet", ".NET"], ["postgres", "PostgreSQL"], ["react", "React"], ["js", "JavaScript"],
@@ -152,6 +154,21 @@ function Otros() {
             </article>
           ))}
         </div>
+
+        <article className="codigo">
+          <div>
+            <p className="rotulo">Código para revisar</p>
+            <h3>{CODIGO.nombre}</h3>
+            <p>{CODIGO.texto}</p>
+            <Insignias lista={CODIGO.tecnologias} />
+            <div className="otro-acciones">
+              <a className="enlace" href={CODIGO.repo} target="_blank" rel="noreferrer">Ver el código <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+          <ul>
+            {CODIGO.puntos.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </article>
       </div>
     </section>
   );

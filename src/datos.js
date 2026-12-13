@@ -49,6 +49,22 @@ export const OTROS = [
   },
 ];
 
+// El código para revisar: el mismo patrón del sistema real, aplicado a un módulo.
+export const CODIGO = {
+  nombre: "AgroCaja · Arquitectura en capas",
+  texto: "Así estructuro mis proyectos en .NET y React. Un módulo completo de punta a punta, con el mismo patrón que uso en los sistemas reales, que son privados.",
+  repo: "https://github.com/CristianValdez1/agrocaja-arquitectura",
+  tecnologias: ["C#", ".NET", "PostgreSQL", "React", "Docker", "xUnit"],
+  puntos: [
+    "Capas separadas: Api, Negocio, Dominio y Datos",
+    "Inicio de sesión con JWT, roles y permisos",
+    "Errores claros con Result Pattern, sin excepciones",
+    "Pruebas automáticas con xUnit",
+    "Compila y prueba solo en cada cambio (GitHub Actions)",
+    "Se levanta completo con Docker",
+  ],
+};
+
 // Cómo trabajo: el sistema avanza por módulos, y cada módulo pasa por el mismo ciclo.
 export const CICLO = [
   { titulo: "Conversamos", texto: "Te pregunto cómo trabajas y tú me preguntas lo que quieras." },
